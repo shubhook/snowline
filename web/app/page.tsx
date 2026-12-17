@@ -1,21 +1,70 @@
-// Placeholder until S-301. Shows the API contract works end to end with the mock.
-import { getRoute } from "../lib/api";
+"use client";
 
-export default async function Home() {
-  const route = await getRoute();
+import { useEffect, useState } from "react";
+import { toIstIso, type RouteResponse } from "@snowline/services/shared";
+import { getRoute } from "../lib/api";
+import { RouteCard } from "./components/RouteCard";
+import { StretchStrip } from "./components/StretchStrip";
+
+export default function Home() {
+  const [departure, setDeparture] = useState(() => toIstIso(new Date()).slice(0, 16));
+  const [route, setRoute] = useState<RouteResponse | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (!departure) return;
+
+    let ignore = false;
+    getRoute(departure + ":00+05:30").then(
+      (result) => {
+        if (!ignore) {
+          setRoute(result);
+          setError(false);
+        }
+      },
+      () => {
+        if (!ignore) {
+          setRoute(null);
+          setError(true);
+        }
+      },
+    );
+    return () => {
+      ignore = true;
+    };
+  }, [departure]);
+
   return (
-    <main style={{ padding: 24 }}>
-      <h1>Snowline</h1>
-      <p>
-        {route.verdict}: {route.reason}
-      </p>
-      <ul>
-        {route.stretches.map((s) => (
-          <li key={s.id}>
-            {s.name}: {s.status}
-          </li>
-        ))}
-      </ul>
+    <main className="route-page">
+      <header className="route-header">
+        <div>
+          <p className="site-name">Snowline</p>
+          <h1>Manali to Sissu</h1>
+          <p>Via Atal Tunnel</p>
+        </div>
+        <label className="departure">
+          Departure time (IST)
+          <input
+            type="datetime-local"
+            value={departure}
+            onChange={(event) => {
+              setDeparture(event.target.value);
+              setError(false);
+            }}
+          />
+        </label>
+      </header>
+
+      {error && <p role="alert">Could not load route conditions.</p>}
+      {!route && !error && (
+        <p role="status">{departure ? "Loading route conditions…" : "Choose a departure time."}</p>
+      )}
+      {route && (
+        <>
+          <RouteCard route={route} />
+          <StretchStrip stretches={route.stretches} asOf={route.asOf} />
+        </>
+      )}
     </main>
   );
 }
