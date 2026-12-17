@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toIstIso, type RouteResponse } from "@snowline/services/shared";
 import { getRoute } from "../lib/api";
+import { ReplaySlider } from "./components/ReplaySlider";
 import { RouteCard } from "./components/RouteCard";
 import { StretchStrip } from "./components/StretchStrip";
 
@@ -11,23 +12,33 @@ const RouteMap = dynamic(() => import("./components/RouteMap"), { ssr: false });
 
 export default function Home() {
   const [departure, setDeparture] = useState(() => toIstIso(new Date()).slice(0, 16));
-  const [route, setRoute] = useState<RouteResponse | null>(null);
+  const [liveRoute, setLiveRoute] = useState<RouteResponse | null>(null);
   const [error, setError] = useState(false);
+  const [replaying, setReplaying] = useState(false);
+  const [replayRoute, setReplayRoute] = useState<RouteResponse | null>(null);
+  const [noReplayData, setNoReplayData] = useState(false);
+  const route = replaying ? replayRoute : liveRoute;
+  const showNoData = replaying && noReplayData;
+
+  const updateReplay = useCallback((result: RouteResponse | null) => {
+    if (result) setReplayRoute(result);
+    setNoReplayData(result === null);
+  }, []);
 
   useEffect(() => {
-    if (!departure) return;
+    if (replaying || !departure) return;
 
     let ignore = false;
     getRoute(departure + ":00+05:30").then(
       (result) => {
         if (!ignore) {
-          setRoute(result);
+          setLiveRoute(result);
           setError(false);
         }
       },
       () => {
         if (!ignore) {
-          setRoute(null);
+          setLiveRoute(null);
           setError(true);
         }
       },
@@ -35,7 +46,7 @@ export default function Home() {
     return () => {
       ignore = true;
     };
-  }, [departure]);
+  }, [departure, replaying]);
 
   return (
     <main className="route-page">
@@ -45,28 +56,60 @@ export default function Home() {
           <h1>Manali to Sissu</h1>
           <p>Via Atal Tunnel</p>
         </div>
-        <label className="departure">
-          Departure time (IST)
-          <input
-            type="datetime-local"
-            value={departure}
-            onChange={(event) => {
-              setDeparture(event.target.value);
-              setError(false);
-            }}
-          />
-        </label>
+        {!replaying && (
+          <label className="departure">
+            Departure time (IST)
+            <input
+              type="datetime-local"
+              value={departure}
+              onChange={(event) => {
+                setDeparture(event.target.value);
+                setError(false);
+              }}
+            />
+          </label>
+        )}
       </header>
 
-      {error && <p role="alert">Could not load route conditions.</p>}
-      {!route && !error && (
+      <div role="group" aria-label="Route mode" style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+        <button
+          type="button"
+          aria-pressed={!replaying}
+          style={{ fontWeight: replaying ? 400 : 700 }}
+          onClick={() => {
+            setReplaying(false);
+            setReplayRoute(null);
+            setNoReplayData(false);
+          }}
+        >
+          Live
+        </button>
+        <button
+          type="button"
+          aria-pressed={replaying}
+          style={{ fontWeight: replaying ? 700 : 400 }}
+          onClick={() => setReplaying(true)}
+        >
+          Replay Dec 4-6
+        </button>
+      </div>
+      {replaying && <ReplaySlider onChange={updateReplay} />}
+      {showNoData && <p role="status" style={{ marginBottom: "0.75rem" }}>No data before this time</p>}
+      {!replaying && error && <p role="alert">Could not load route conditions.</p>}
+      {!replaying && !route && !error && (
         <p role="status">{departure ? "Loading route conditions…" : "Choose a departure time."}</p>
       )}
       {route && (
         <>
-          <RouteCard route={route} />
-          <RouteMap stretches={route.stretches} />
-          <StretchStrip stretches={route.stretches} asOf={route.asOf} />
+          <div style={showNoData ? { filter: "grayscale(1)" } : undefined}>
+            <RouteCard route={route} />
+          </div>
+          {!showNoData && (
+            <>
+              <RouteMap stretches={route.stretches} />
+              <StretchStrip stretches={route.stretches} asOf={route.asOf} />
+            </>
+          )}
         </>
       )}
     </main>
