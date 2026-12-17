@@ -75,13 +75,17 @@ export function normalize(raw: unknown): FuseOutput {
 
       if (
         (status === "open" || status === "4x4_only" || status === "closed" || status === "unknown") &&
-        typeof confidence === "number" && Number.isFinite(confidence) && confidence >= 0 && confidence <= 1 &&
-        typeof reason === "string" && reason.length <= 90 &&
-        (source === "post" || source === "roads" || source === "weather" || source === "none") &&
-        (typeof sourceUrl === "string" || sourceUrl === null) &&
-        (typeof lastConfirmed === "string" || lastConfirmed === null)
+        typeof confidence === "number" && Number.isFinite(confidence) && confidence >= 0 && confidence <= 1
       ) {
-        return { id, status, confidence, reason, source, sourceUrl, lastConfirmed };
+        return {
+          id,
+          status,
+          confidence,
+          reason: typeof reason === "string" ? reason.slice(0, 90) : "",
+          source: source === "post" || source === "roads" || source === "weather" ? source : "none",
+          sourceUrl: typeof sourceUrl === "string" ? sourceUrl : null,
+          lastConfirmed: typeof lastConfirmed === "string" ? lastConfirmed : null,
+        };
       }
 
       return {

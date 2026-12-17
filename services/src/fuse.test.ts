@@ -38,11 +38,17 @@ describe("normalize", () => {
     { name: "negative confidence", entry: { ...output.stretches[0], confidence: -0.1 } },
     { name: "confidence above one", entry: { ...output.stretches[0], confidence: 1.1 } },
     { name: "NaN confidence", entry: { ...output.stretches[0], confidence: NaN } },
-    { name: "bad source", entry: { ...output.stretches[0], source: "other" } },
-    { name: "long reason", entry: { ...output.stretches[0], reason: "a".repeat(91) } },
   ])("uses unknown for $name and keeps valid stretches", ({ entry }) => {
     expect(normalize({ stretches: [entry, ...output.stretches.slice(1)] })).toEqual({
       stretches: [unknown("manali"), ...output.stretches.slice(1)],
+    });
+  });
+
+  it("keeps a valid status when only the other fields are bad", () => {
+    const { id, status, confidence } = output.stretches[0];
+    const raw = { id, status, confidence, reason: "a".repeat(95), source: "other" };
+    expect(normalize({ stretches: [raw, ...output.stretches.slice(1)] }).stretches[0]).toEqual({
+      id, status, confidence, reason: "a".repeat(90), source: "none", sourceUrl: null, lastConfirmed: null,
     });
   });
 
