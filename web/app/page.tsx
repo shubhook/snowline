@@ -1,10 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { toIstIso, type RouteResponse } from "@snowline/services/shared";
 import { getRoute } from "../lib/api";
 import { RouteCard } from "./components/RouteCard";
 import { StretchStrip } from "./components/StretchStrip";
+
+const RouteMap = dynamic(() => import("./components/RouteMap"), { ssr: false });
 
 export default function Home() {
   const [departure, setDeparture] = useState(() => toIstIso(new Date()).slice(0, 16));
@@ -62,6 +65,7 @@ export default function Home() {
       {route && (
         <>
           <RouteCard route={route} />
+          <RouteMap stretches={route.stretches} />
           <StretchStrip stretches={route.stretches} asOf={route.asOf} />
         </>
       )}
