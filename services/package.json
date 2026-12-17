@@ -1,0 +1,28 @@
+{
+  "name": "@snowline/services",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./shared": "./src/shared.ts",
+    "./mock": "./src/mock.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx src/eval/run.ts",
+    "replay:weather": "tsx scripts/fetch-replay-weather.ts",
+    "replay:build": "tsx scripts/build-replay.ts",
+    "alert:test": "tsx scripts/test-alert.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "@aws-sdk/client-sns": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.1192.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}

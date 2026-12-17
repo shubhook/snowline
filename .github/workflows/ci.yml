@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: PR title names a task id
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "$TITLE" | grep -Eq 'S-[0-9]{3}|^hotfix|^P0' || { echo "PR title must name a task id, e.g. 'S-203: ...'"; exit 1; }
+
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+
+      - name: Eval
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # Raise to 80 at the start of P2 (Dec 18).
+          EVAL_MIN_SCORE: "0"
+        run: |
+          pnpm eval | tee eval.log
+          echo "### Eval: $(grep EVAL_SCORE eval.log | tail -1)" >> "$GITHUB_STEP_SUMMARY"
