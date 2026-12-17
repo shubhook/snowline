@@ -20,7 +20,7 @@ export const STRETCHES: Stretch[] = [
   { id: "solang", name: "Solang Nala", lat: 32.3166, lon: 77.1563 },
   { id: "atal-south", name: "Atal Tunnel South Portal", lat: 32.3638, lon: 77.1332 },
   { id: "atal-north", name: "Atal Tunnel North Portal", lat: 32.4392, lon: 77.1641 },
-  { id: "sissu", name: "Sissu", lat: 32.482, lon: 77.125 },
+  { id: "sissu", name: "Sissu", lat: 32.4688515, lon: 77.1323276 },
 ];
 
 export const ROUTE_ID = "manali-sissu";
