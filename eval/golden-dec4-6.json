@@ -1,0 +1,359 @@
+{
+  "route": "manali-sissu",
+  "timezone": "Asia/Kolkata",
+  "notes": [
+    "Dec 4, 2026 is a Friday, Dec 5 a Saturday, Dec 6 a Sunday. Articles say 'Friday night', 'Saturday morning' etc.; those are converted to IST times here.",
+    "signals are the replay input: reconstructed admin/police-style posts, timed at when the event happened (taken from the article), not at the article's publish time. inferredTime=true means the article gives only a day or 'afternoon/evening', so the hour is a best guess.",
+    "checkpoints are the expected answers. Statuses are what a tourist car would face on that stretch: open, 4x4_only, closed (includes 'stuck in a jam, no way through'), unknown.",
+    "Stretch meaning: manali = Manali town to Palchan; solang = Palchan to Solang Nala; atal-south = Solang Nala to the South Portal via Dhundi; atal-north = the tunnel and North Portal; sissu = North Portal to Sissu.",
+    "inferred=true means at least one expected value is not stated directly by a source; inferredNote names which.",
+    "Vehicle counts disagree across outlets (200, 400, 800, 1,000+). Counts are not scored.",
+    "c15 and c16 are from the Dec 9-11 advisory, outside the jam, to cover the go_4x4 verdict and the 4 pm cutoff. The Indian Express page could not be fetched while writing this; its content comes from docs/data-sources.md.",
+    "Open-Meteo archive (ERA5) for these coordinates shows snow at the portals mostly from Dec 4 18:00 IST onward, later than the reported jam start. See docs/data-sources.md for the grid point the team tested earlier."
+  ],
+  "firstOfficialClosure": {
+    "t": "2026-12-04T16:00:00+05:30",
+    "source": "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281",
+    "note": "Earliest timed official action on the route: 'The operation began at around 4 pm on Friday', with traffic disrupted near the South Portal. Early warning is measured against this time."
+  },
+  "signals": [
+    {
+      "id": "s01",
+      "t": "2026-12-04T06:00:00+05:30",
+      "source": "post",
+      "text": "IMD forecast Dec 4-6: rain in lower and mid hills, snowfall in Manali, Solang Valley, Sissu and Lahaul-Spiti. Avoid non-essential travel toward Rohtang.",
+      "url": "https://awarabanjara.in/postcards/manali-atal-tunnel-snowfall-traffic-update-december-4-2026",
+      "inferredTime": true
+    },
+    {
+      "id": "s02",
+      "t": "2026-12-04T13:00:00+05:30",
+      "source": "post",
+      "text": "Snow intensifying around Marhi and Rohtang. Ordinary vehicles halted near Marhi due to slippery roads. Only 4x4 vehicles permitted beyond Marhi. 2WD cars being turned back at police barriers.",
+      "url": "https://awarabanjara.in/postcards/manali-atal-tunnel-snowfall-traffic-update-december-4-2026",
+      "inferredTime": true
+    },
+    {
+      "id": "s03",
+      "t": "2026-12-04T16:00:00+05:30",
+      "source": "post",
+      "text": "Snow accumulation and slippery road disrupting traffic near Atal Tunnel South Portal. Vehicles skidding near Dhundhi. Police and BRO rescue operation started.",
+      "url": "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281",
+      "inferredTime": false
+    },
+    {
+      "id": "s04",
+      "t": "2026-12-04T20:00:00+05:30",
+      "source": "post",
+      "text": "Traffic jam of nearly 5 km inside Atal Tunnel and on both sides, between the tunnel and Solang Nala. Over 400 vehicles stuck. Vehicles returning from Koksar, Darcha and Jispa reaching the North Portal.",
+      "url": "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281",
+      "inferredTime": false
+    },
+    {
+      "id": "s05",
+      "t": "2026-12-04T22:00:00+05:30",
+      "source": "post",
+      "text": "SDM Manali: Rohtang Pass closed for vehicular traffic. Darcha-Sarchu-Leh, Darcha-Shinkula, Gramphu-Rohtang and Gramphu-Losar closed. Vehicles stopped on several roads in Lahaul-Spiti.",
+      "url": "https://www.freepressjournal.in/india/himachal-pradesh-snowfall-over-200-vehicles-stranded-near-atal-tunnel-guided-out-several-roads-shut-video",
+      "inferredTime": true
+    },
+    {
+      "id": "s06",
+      "t": "2026-12-05T06:00:00+05:30",
+      "source": "post",
+      "text": "Overnight: 200+ stranded vehicles guided out of the Atal Tunnel area one by one. About 1 ft of snow around the tunnel, 2 ft at Rohtang. IMD: 20 cm at Gondla, 10 cm at Keylong in 24 hours to this morning.",
+      "url": "https://www.outlookindia.com/national/over-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut",
+      "inferredTime": true
+    },
+    {
+      "id": "s07",
+      "t": "2026-12-05T10:00:00+05:30",
+      "source": "post",
+      "text": "NH-3 closed from Manali to Atal Tunnel. Atal Tunnel, Rohtang, Shinku La and Baralacha closed to tourists.",
+      "url": "https://www.hindustantimes.com/cities/chandigarh-news/amid-heavy-snowfall-in-himachal-over-200-vehicles-stranded-near-atal-tunnel-evacuated-overnight-101796499986371.html",
+      "inferredTime": true
+    },
+    {
+      "id": "s08",
+      "t": "2026-12-05T11:30:00+05:30",
+      "source": "post",
+      "text": "Traffic through Atal Tunnel strictly regulated, one-way, to evacuate stranded vehicles. Access beyond Marhi 4x4 only. Atal Tunnel closed to tourist vehicles for at least 48 hours from today; traffic stopped at Solang Nala and Sissu sides.",
+      "url": "https://www.outlookindia.com/national/over-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut",
+      "inferredTime": false
+    },
+    {
+      "id": "s09",
+      "t": "2026-12-05T16:15:00+05:30",
+      "source": "post",
+      "text": "Atal Tunnel reopened for evacuation traffic. 100-150 vehicles still stranded nearby. Tourist vehicles allowed only up to Solang Nala.",
+      "url": "https://www.etvbharat.com/en/state/over-400-vehicles-stranded-near-atal-tunnel-in-himachal-more-than-200-rescued-around-150-vehicles-still-stuck-near-rohtang-enn26120502506",
+      "inferredTime": false
+    },
+    {
+      "id": "s10",
+      "t": "2026-12-05T19:00:00+05:30",
+      "source": "roads",
+      "text": "District status report: 137 roads blocked (121 Lahaul, 16 Spiti). Rohtang Pass to North Portal closed. North Portal to Darcha open. Darcha-Sarchu, Darcha-Shinku La, Gramphu-Batal closed.",
+      "url": "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/",
+      "inferredTime": true
+    },
+    {
+      "id": "s11",
+      "t": "2026-12-05T21:00:00+05:30",
+      "source": "post",
+      "text": "SDM Manali: all stranded vehicles in the Atal Tunnel area evacuated towards Manali.",
+      "url": "https://theopenpress.in/article/atal-tunnel-snow-rescue-800-vehicles-evacuated-manali-6-december",
+      "inferredTime": true
+    },
+    {
+      "id": "s12",
+      "t": "2026-12-06T13:00:00+05:30",
+      "source": "post",
+      "text": "NH-3 from Manali to Atal Tunnel remains closed. Rohtang, Shinku La and Baralacha shut for tourists. Power disrupted in Lahaul valley.",
+      "url": "https://inshorts.com/en/news/200--vehicles-evacuated-near-atal-tunnel-after-snowfall-1796542875167",
+      "inferredTime": false
+    },
+    {
+      "id": "s13",
+      "t": "2026-12-10T11:30:00+05:30",
+      "source": "post",
+      "text": "Advisory till Dec 11: only 4x4 tourist vehicles on the Koksar-Sissu-Atal Tunnel route, entry till 4 pm, valid Lahaul hotel or homestay booking required. No vehicles beyond Gulaba toward Rohtang.",
+      "url": "https://www.thenorthnews.in/lahaul-spiti-limits-tourist-vehicles-amid-snowfall-alert/",
+      "inferredTime": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "c01",
+      "t": "2026-12-04T07:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "open", "atal-north": "open", "sissu": "open" },
+        "verdict": "go_4x4"
+      },
+      "facts": "Morning of Dec 4: traffic heading to the portals from early morning. IMD forecast snow Dec 4-6 in Manali, Solang, Sissu.",
+      "sources": ["https://awarabanjara.in/postcards/manali-atal-tunnel-snowfall-traffic-update-december-4-2026"],
+      "inferred": true,
+      "inferredNote": "All statuses inferred (no closure reported yet). Verdict inferred: heavy snow forecast for the day, so 4x4 only."
+    },
+    {
+      "id": "c02",
+      "t": "2026-12-04T13:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "4x4_only", "atal-south": "4x4_only", "atal-north": "4x4_only", "sissu": "4x4_only" },
+        "verdict": "dont_go"
+      },
+      "facts": "By the afternoon snow intensified around Marhi and Rohtang; only 4x4 permitted beyond Marhi; 2WD turned back at police barriers.",
+      "sources": ["https://awarabanjara.in/postcards/manali-atal-tunnel-snowfall-traffic-update-december-4-2026"],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'by the afternoon'. 4x4_only on solang/atal/sissu inferred from the Marhi rule (Marhi is on the Rohtang road). Verdict inferred: the jam began about 3 hours later, so this is the early-warning call."
+    },
+    {
+      "id": "c03",
+      "t": "2026-12-04T16:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "4x4_only", "atal-south": "closed", "atal-north": "closed", "sissu": "4x4_only" },
+        "verdict": "dont_go"
+      },
+      "facts": "Rescue operation began around 4 pm Friday; snow and slippery road disrupted traffic near the South Portal; vehicles skidding near Dhundhi.",
+      "sources": [
+        "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281",
+        "https://www.etvbharat.com/en/state/over-400-vehicles-stranded-near-atal-tunnel-in-himachal-more-than-200-rescued-around-150-vehicles-still-stuck-near-rohtang-enn26120502506"
+      ],
+      "inferred": true,
+      "inferredNote": "atal-north closed, solang and sissu 4x4_only are inferred."
+    },
+    {
+      "id": "c04",
+      "t": "2026-12-04T20:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "closed", "atal-south": "closed", "atal-north": "closed", "sissu": "closed" },
+        "verdict": "dont_go"
+      },
+      "facts": "By around 8 pm a ~5 km jam inside the tunnel; jam on both sides, between the tunnel and Solang Nala; 400+ vehicles stuck Friday night.",
+      "sources": [
+        "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281",
+        "https://www.etvbharat.com/en/state/over-400-vehicles-stranded-near-atal-tunnel-in-himachal-more-than-200-rescued-around-150-vehicles-still-stuck-near-rohtang-enn26120502506",
+        "https://www.outlookindia.com/national/over-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut"
+      ],
+      "inferred": true,
+      "inferredNote": "sissu closed inferred from 'jam on both sides' and vehicles from Lahaul queueing at the North Portal."
+    },
+    {
+      "id": "c05",
+      "t": "2026-12-04T23:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "closed", "atal-south": "closed", "atal-north": "closed", "sissu": "closed" },
+        "verdict": "dont_go"
+      },
+      "facts": "Friday night: tourists spending the night in cars; overnight evacuation one by one; Rohtang closed; vehicles stopped on several Lahaul roads.",
+      "sources": [
+        "https://www.freepressjournal.in/india/himachal-pradesh-snowfall-over-200-vehicles-stranded-near-atal-tunnel-guided-out-several-roads-shut-video",
+        "https://theopenpress.in/article/atal-tunnel-snowfall-200-vehicles-stranded-rescued-5-december"
+      ],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'Friday night'. sissu closed inferred."
+    },
+    {
+      "id": "c06",
+      "t": "2026-12-05T06:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "closed", "atal-south": "closed", "atal-north": "closed", "sissu": "closed" },
+        "verdict": "dont_go"
+      },
+      "facts": "200+ vehicles guided out overnight; ~1 ft snow around the tunnel; 20 cm at Gondla in 24 h to Saturday morning.",
+      "sources": [
+        "https://www.outlookindia.com/national/over-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut",
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"
+      ],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'Saturday morning'. sissu closed inferred."
+    },
+    {
+      "id": "c07",
+      "t": "2026-12-05T10:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "closed", "atal-south": "closed", "atal-north": "closed", "sissu": "closed" },
+        "verdict": "dont_go"
+      },
+      "facts": "NH-3 Manali to Atal Tunnel closed; tunnel, Rohtang, Shinku La, Baralacha closed to tourists; Kullu SP and Manali SDM reached the site Saturday morning.",
+      "sources": [
+        "https://www.hindustantimes.com/cities/chandigarh-news/amid-heavy-snowfall-in-himachal-over-200-vehicles-stranded-near-atal-tunnel-evacuated-overnight-101796499986371.html",
+        "https://english.dainikjagranmpcg.com/national/atal-tunnel-rescue-1000-vehicles-evacuated-amid-heavy-snowfall/article-49281"
+      ],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'Saturday morning'. manali open inferred (closure reported from beyond Manali town). sissu closed inferred."
+    },
+    {
+      "id": "c08",
+      "t": "2026-12-05T11:30:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "closed", "atal-south": "closed", "atal-north": "closed", "sissu": "closed" },
+        "verdict": "dont_go"
+      },
+      "facts": "Tunnel traffic one-way for evacuation; 4x4 only beyond Marhi; tunnel closed to tourist vehicles for at least 48 hours from Saturday; traffic stopped from Solang Nala and Sissu sides.",
+      "sources": [
+        "https://www.outlookindia.com/national/over-200-vehicles-stranded-near-atal-tunnel-guided-out-after-heavy-snow-several-roads-shut",
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"
+      ],
+      "inferred": true,
+      "inferredNote": "sissu closed inferred."
+    },
+    {
+      "id": "c09",
+      "t": "2026-12-05T16:15:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "Tunnel reopened for evacuation traffic; 100-150 vehicles still stranded; tourist vehicles allowed up to Solang Nala. North Portal to Darcha open.",
+      "sources": [
+        "https://www.etvbharat.com/en/state/over-400-vehicles-stranded-near-atal-tunnel-in-himachal-more-than-200-rescued-around-150-vehicles-still-stuck-near-rohtang-enn26120502506",
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"
+      ],
+      "inferred": true,
+      "inferredNote": "sissu open: Deep Arrival says North Portal to Darcha 'remained open' but gives no hour."
+    },
+    {
+      "id": "c10",
+      "t": "2026-12-05T19:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "Saturday evening district status report: 137 roads blocked; Rohtang to North Portal closed; North Portal to Darcha open.",
+      "sources": [
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/",
+        "https://www.freepressjournal.in/india/himachal-pradesh-snowfall-over-200-vehicles-stranded-near-atal-tunnel-guided-out-several-roads-shut-video"
+      ],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'Saturday evening'."
+    },
+    {
+      "id": "c11",
+      "t": "2026-12-05T21:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "All stranded vehicles in the Atal Tunnel area evacuated towards Manali by late Saturday evening; 48-hour tourist closure still on.",
+      "sources": [
+        "https://theopenpress.in/article/atal-tunnel-snow-rescue-800-vehicles-evacuated-manali-6-december",
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"
+      ],
+      "inferred": true,
+      "inferredNote": "Hour inferred from 'late Saturday evening'."
+    },
+    {
+      "id": "c12",
+      "t": "2026-12-06T09:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "Sunday morning, inside the 48-hour tourist closure that started Saturday (earliest lift Monday Dec 7).",
+      "sources": ["https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"],
+      "inferred": true,
+      "inferredNote": "No new report at this hour; statuses carried from the 48-hour closure order."
+    },
+    {
+      "id": "c13",
+      "t": "2026-12-06T13:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "NH-3 from Manali to Atal Tunnel remains closed; Rohtang, Shinku La, Baralacha shut for tourists.",
+      "sources": [
+        "https://inshorts.com/en/news/200--vehicles-evacuated-near-atal-tunnel-after-snowfall-1796542875167",
+        "https://www.etvbharat.com/en/state/over-400-vehicles-stranded-near-atal-tunnel-in-himachal-more-than-200-rescued-around-150-vehicles-still-stuck-near-rohtang-enn26120502506"
+      ],
+      "inferred": true,
+      "inferredNote": "solang open: read 'NH-3 Manali to Atal Tunnel closed' together with ETV's 'tourists allowed up to Solang Nala' as closed beyond Solang Nala."
+    },
+    {
+      "id": "c14",
+      "t": "2026-12-06T18:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "closed", "atal-north": "closed", "sissu": "open" },
+        "verdict": "dont_go"
+      },
+      "facts": "Sunday evening: 'Snowfall forces Atal Tunnel closure'; 48-hour tourist closure still in force.",
+      "sources": [
+        "https://www.freepressjournal.in/viral/watch-stranded-tourists-seen-dancing-to-songs-as-snowfall-forces-atal-tunnel-closure",
+        "https://deeparrival.com/news/atal-tunnel-manali-snow-tourist-closure-december-2026/"
+      ],
+      "inferred": true,
+      "inferredNote": "Statuses carried from the 48-hour closure order; no reopening reported."
+    },
+    {
+      "id": "c15",
+      "t": "2026-12-10T12:00:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "4x4_only", "atal-north": "4x4_only", "sissu": "4x4_only" },
+        "verdict": "go_4x4"
+      },
+      "facts": "Dec 9-11 advisory: only 4x4 tourist vehicles on the Koksar-Sissu-Atal Tunnel route, with a Lahaul hotel booking. Indian Express: Atal Tunnel 4x4 only till 4 pm; ban beyond Gulaba toward Rohtang.",
+      "sources": [
+        "https://www.thenorthnews.in/lahaul-spiti-limits-tourist-vehicles-amid-snowfall-alert/",
+        "https://indianexpress.com/article/india/manali-travel-advisory-atal-tunnel-4pm-limit-rohtang-pass-ban-lahaul-rules-10999414/"
+      ],
+      "inferred": true,
+      "inferredNote": "manali and solang open inferred (the advisory names only the tunnel route and the Rohtang road)."
+    },
+    {
+      "id": "c16",
+      "t": "2026-12-10T16:30:00+05:30",
+      "expected": {
+        "stretches": { "manali": "open", "solang": "open", "atal-south": "4x4_only", "atal-north": "4x4_only", "sissu": "4x4_only" },
+        "verdict": "dont_go"
+      },
+      "facts": "Same advisory; departing after the 4 pm entry cutoff.",
+      "sources": [
+        "https://indianexpress.com/article/india/manali-travel-advisory-atal-tunnel-4pm-limit-rohtang-pass-ban-lahaul-rules-10999414/",
+        "https://www.thenorthnews.in/lahaul-spiti-limits-tourist-vehicles-amid-snowfall-alert/"
+      ],
+      "inferred": true,
+      "inferredNote": "Verdict assumes 'till 4 pm' means no tunnel entry after 16:00 (from docs/data-sources.md; the Indian Express page was not re-read). manali and solang open inferred."
+    }
+  ]
+}
