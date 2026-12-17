@@ -45,7 +45,7 @@ Rules:
 | `solang` | Solang Nala | 32.3166, 77.1563 | Palchan to Solang Nala |
 | `atal-south` | Atal Tunnel South Portal | 32.3638, 77.1332 | Solang Nala to the South Portal via Dhundi |
 | `atal-north` | Atal Tunnel North Portal | 32.4392, 77.1641 | The tunnel and the North Portal |
-| `sissu` | Sissu | 32.482, 77.125 | North Portal to Sissu |
+| `sissu` | Sissu | 32.4688515, 77.1323276 | North Portal to Sissu |
 
 Status values: `open`, `4x4_only`, `closed`, `unknown`. UI colours: green, amber, red, grey.
 Verdict values: `go`, `go_4x4`, `dont_go`.
@@ -105,7 +105,7 @@ Query patterns: newest (`ScanIndexForward=false, Limit=1`), and newest at or bef
     { "id": "solang", "name": "Solang Nala", "lat": 32.3166, "lon": 77.1563 },
     { "id": "atal-south", "name": "Atal Tunnel South Portal", "lat": 32.3638, "lon": 77.1332 },
     { "id": "atal-north", "name": "Atal Tunnel North Portal", "lat": 32.4392, "lon": 77.1641 },
-    { "id": "sissu", "name": "Sissu", "lat": 32.482, "lon": 77.125 }
+    { "id": "sissu", "name": "Sissu", "lat": 32.4688515, "lon": 77.1323276 }
   ],
   "signals": [
     {
@@ -188,7 +188,7 @@ CORS: any origin, `GET` only. All bodies are JSON. Errors are `{ "error": "messa
     { "id": "solang", "name": "Solang Nala", "lat": 32.3166, "lon": 77.1563, "status": "closed", "confidence": 0.8, "reason": "Jam between the tunnel and Solang Nala.", "source": "post", "sourceUrl": "https://www.etvbharat.com/...", "lastConfirmed": "2026-12-04T20:00:00+05:30" },
     { "id": "atal-south", "name": "Atal Tunnel South Portal", "lat": 32.3638, "lon": 77.1332, "status": "closed", "confidence": 0.9, "reason": "Vehicles stuck near the South Portal.", "source": "post", "sourceUrl": "https://www.etvbharat.com/...", "lastConfirmed": "2026-12-04T20:00:00+05:30" },
     { "id": "atal-north", "name": "Atal Tunnel North Portal", "lat": 32.4392, "lon": 77.1641, "status": "closed", "confidence": 0.9, "reason": "5 km jam inside the tunnel.", "source": "post", "sourceUrl": "https://www.etvbharat.com/...", "lastConfirmed": "2026-12-04T20:00:00+05:30" },
-    { "id": "sissu", "name": "Sissu", "lat": 32.482, "lon": 77.125, "status": "closed", "confidence": 0.6, "reason": "Jam on the Lahaul side of the tunnel.", "source": "post", "sourceUrl": "https://www.etvbharat.com/...", "lastConfirmed": "2026-12-04T20:00:00+05:30" }
+    { "id": "sissu", "name": "Sissu", "lat": 32.4688515, "lon": 77.1323276, "status": "closed", "confidence": 0.6, "reason": "Jam on the Lahaul side of the tunnel.", "source": "post", "sourceUrl": "https://www.etvbharat.com/...", "lastConfirmed": "2026-12-04T20:00:00+05:30" }
   ]
 }
 ```
