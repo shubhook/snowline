@@ -7,6 +7,7 @@ import { getRoute } from "../lib/api";
 import { ReplaySlider } from "./components/ReplaySlider";
 import { RouteCard } from "./components/RouteCard";
 import { StretchStrip } from "./components/StretchStrip";
+import { StuckMode } from "./components/StuckMode";
 
 const RouteMap = dynamic(() => import("./components/RouteMap"), { ssr: false });
 
@@ -93,6 +94,7 @@ export default function Home() {
           Replay Dec 4-6
         </button>
       </div>
+      <StuckMode route={showNoData ? null : route} />
       {replaying && <ReplaySlider onChange={updateReplay} />}
       {showNoData && <p role="status" style={{ marginBottom: "0.75rem" }}>No data before this time</p>}
       {!replaying && error && <p role="alert">Could not load route conditions.</p>}
