@@ -1,0 +1,19 @@
+version: 1
+applications:
+  - appRoot: web
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - nvm install 24
+            - nvm use 24
+            - npm install --global pnpm@9.15.0
+            - pnpm install --frozen-lockfile --config.node-linker=hoisted
+        build:
+          commands:
+            - pnpm --filter @snowline/web build
+      artifacts:
+        baseDirectory: web/.next
+        files:
+          - '**/*'
