@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "copy:map-worker": "mkdir -p public/dist && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/dist/",
+    "copy:map-worker": "mkdir -p public/dist && d=\"$(node -p \"require('path').dirname(require.resolve('maplibre-gl/package.json'))\")/dist\" && cp \"$d/maplibre-gl-worker.mjs\" \"$d/maplibre-gl-shared.mjs\" public/dist/",
     "dev": "pnpm copy:map-worker && next dev",
     "build": "pnpm copy:map-worker && next build",
     "typecheck": "next typegen && tsc --noEmit"
