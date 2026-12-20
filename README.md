@@ -25,7 +25,7 @@ EventBridge (every 10 min)
        1. pollWeather(now)   Open-Meteo forecast, 5 stretches     -> events table
        2. pollRoads(now)     Lahaul-Spiti road table, on change    -> events table
        3. queryEvents(last 24 h) -> fuseInputFromEvents() -> FuseInput
-       4. fuse(input)        one LLM call: Gemini 2.5 Flash, Groq on failure -> FuseOutput
+       4. fuse(input)        one LLM call: Gemini 3.5 Flash-Lite, Groq on failure -> FuseOutput
        5. verdict(...)       deterministic rules                   -> VerdictResult
        6. putStatus(item)                                          -> status table
        7. maybeAlert(prev, item)  SNS if the verdict got worse
@@ -42,7 +42,7 @@ Replay and eval (no AWS needed for eval)
        replay:build:  write one status item per hour, Dec 4-6, under routeId manali-sissu-replay
 ```
 
-AWS services used are EventBridge, Lambda, DynamoDB, API Gateway, SNS, Amplify Hosting, and Amazon Location Service for the map. The fuse agent uses Gemini 2.5 Flash with Groq as a fallback. Deterministic rules produce the final verdict. [Architecture and API contract](ARCHITECTURE.md)
+AWS services used are EventBridge, Lambda, DynamoDB, API Gateway, SNS, Amplify Hosting, and Amazon Location Service for the map. The fuse agent uses Gemini 3.5 Flash-Lite with Groq as a fallback. Deterministic rules produce the final verdict. [Architecture and API contract](ARCHITECTURE.md)
 
 To receive demo alerts after deployment, subscribe and confirm the email.
 
@@ -58,12 +58,12 @@ The harness compares predictions to the [golden timeline](eval/golden-dec4-6.jso
 
 | Metric | Latest result | What it measures |
 | --- | --- | --- |
-| `EVAL_SCORE` | **TODO** | Combined score out of 100 |
-| Status accuracy | **TODO** | Share of checkpoint/stretch pairs with the expected status |
-| Verdict accuracy | **TODO** | Share of checkpoints with the expected verdict |
-| Early-warning hours | **TODO** | Time from the first predicted Don’t go to the first official closure in the golden file |
+| `EVAL_SCORE` | 81 | Combined score out of 100 |
+| Status accuracy | 68.75% | Share of checkpoint/stretch pairs with the expected status |
+| Verdict accuracy | 93.75% | Share of checkpoints with the expected verdict |
+| Early-warning hours | 0 | Time from the first predicted Don’t go to the first official closure in the golden file |
 
-Populate these from a model-backed run. The harness skips scoring without `GEMINI_API_KEY` or `GROQ_API_KEY`.
+These figures are from a local `pnpm eval` run on December 20, 2026 with `gemini-3.5-flash-lite`. Scores vary between runs, and four runs that day scored between 79 and 83. The first predicted Don't go came at 4 pm on December 4, the same time as the first official closure, so this run gave no early warning. The harness skips scoring without `GEMINI_API_KEY` or `GROQ_API_KEY`.
 
 ## Run locally
 
