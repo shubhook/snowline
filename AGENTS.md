@@ -25,7 +25,7 @@ Rules for every agent and human working in this repo. Read this, then your spec 
 | Web | Next.js 16 (App Router), React 19, plain CSS or inline styles |
 | Backend | 2 Lambdas (`tick`, `api`) bundled by CDK `NodejsFunction` |
 | Infra | AWS CDK v2, one stack: 2 DynamoDB tables, EventBridge rule, HTTP API, SNS topic |
-| AI | Gemini 2.5 Flash (free tier) via REST `fetch`, Groq as backup. No SDKs |
+| AI | Gemini 3.5 Flash-Lite (free tier) via REST `fetch`, Groq as backup. No SDKs |
 | Tests | Vitest in `services` |
 | Lint | ESLint 10 flat config + typescript-eslint, from the repo root |
 | CI | GitHub Actions: typecheck, lint, test, eval |
