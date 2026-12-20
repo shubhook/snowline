@@ -3,7 +3,7 @@
 Snowline helps winter drivers decide whether and when to drive from Manali to Sissu via Atal Tunnel.
 It gives a departure-time verdict, shows the evidence for each of five stretches, and replays the December 4–6 snowstorm.
 
-**Live app** — TODO after deployment: add the Amplify Hosting URL.
+**Live app:** [main.d1ma25m250b1m5.amplifyapp.com](https://main.d1ma25m250b1m5.amplifyapp.com)
 
 ## December 4, 2026
 
@@ -13,7 +13,7 @@ By 8 pm, a 5 km jam had left more than 400 vehicles stuck. [Read the story and d
 
 ## Screenshot
 
-**TODO after deployment** — Add a screenshot of the replay showing the verdict and five-stretch strip.
+![Snowline replay for December 4, 8 pm, with a Don't go verdict and the route map](docs/screenshot.png)
 
 ## How it works
 
@@ -94,4 +94,4 @@ Snowline was built for the WeMakeDevs AWS Winter hackathon. The two-person team 
 - [Lahaul-Spiti district road status](https://hplahaulspiti.nic.in/road-status/) for live road reports.
 - [Himachal Pradesh Police](https://www.facebook.com/himachalpradeshpolice/), [DDMA Kullu](https://www.facebook.com/ddmakullu/posts/traffic-advisory-atal-tunnelas-per-the-information-received-light-snowfall-has-s/1477138821269154/), and [news coverage](docs/data-sources.md) for replay context.
 
-**Licence** — TODO: confirm the project licence.
+**Licence:** [MIT](LICENSE)
