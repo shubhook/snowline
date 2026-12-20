@@ -86,7 +86,7 @@ pnpm eval
 
 ## Team
 
-Snowline was built for the WeMakeDevs AWS Winter hackathon. The two-person team split the work between data, backend and eval, and infrastructure, web, alerts and delivery. [Team responsibilities](docs/build-plan.md#team-of-two)
+Snowline was built for the WeMakeDevs AWS Winter hackathon. The team has two people. The team leader planned, built and deployed the project, using AI coding agents. The second member helped with research.
 
 ## Data sources
 
