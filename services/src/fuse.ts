@@ -126,7 +126,7 @@ async function callModel(
 
 export async function fuse(input: FuseInput): Promise<{ output: FuseOutput; model: string; latencyMs: number }> {
   const text = PROMPT + JSON.stringify(input);
-  const geminiModel = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const geminiModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const groqModel = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
   let geminiError: unknown;
 

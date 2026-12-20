@@ -123,11 +123,11 @@ describe("fuse", () => {
 
     const result = await fuse(input);
 
-    expect(result).toEqual({ model: "gemini-2.5-flash", output, latencyMs: expect.any(Number) });
+    expect(result).toEqual({ model: "gemini-3.5-flash-lite", output, latencyMs: expect.any(Number) });
     expect(result.latencyMs).toBeGreaterThanOrEqual(0);
     expect(timeout).toHaveBeenCalledExactlyOnceWith(20_000);
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": "test-gemini" },

@@ -12,7 +12,7 @@ EventBridge (every 10 min)
        1. pollWeather(now)   Open-Meteo forecast, 5 stretches     -> events table
        2. pollRoads(now)     Lahaul-Spiti road table, on change    -> events table
        3. queryEvents(last 24 h) -> fuseInputFromEvents() -> FuseInput
-       4. fuse(input)        one LLM call: Gemini 2.5 Flash, Groq on failure -> FuseOutput
+       4. fuse(input)        one LLM call: Gemini 3.5 Flash-Lite, Groq on failure -> FuseOutput
        5. verdict(...)       deterministic rules                   -> VerdictResult
        6. putStatus(item)                                          -> status table
        7. maybeAlert(prev, item)  SNS if the verdict got worse
@@ -85,7 +85,7 @@ Query pattern: all signals for a route in a time window, `sk BETWEEN from AND to
 | `verdict` | S | `go`, `go_4x4`, `dont_go` |
 | `reason` | S | one line |
 | `weather` | L | the `FuseInput.weather` this run saw; `/route` reuses it to recompute the verdict for another departure time |
-| `model` | S | for example `gemini-2.5-flash`, `groq/llama-3.3-70b` |
+| `model` | S | for example `gemini-3.5-flash-lite`, `groq/llama-3.3-70b` |
 | `latencyMs` | N | fuse call time |
 
 Query patterns: newest (`ScanIndexForward=false, Limit=1`), and newest at or before `t` (`ts <= :t`, same options).

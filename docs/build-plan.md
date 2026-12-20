@@ -28,7 +28,7 @@ Demo: Manali to Atal Tunnel to Sissu. Replay of the Dec 4-6 jam, plus live mode.
 | Lambda poll-roads | Scrapes the Lahaul-Spiti table, stores changes with a time |
 | Lambda ingest-posts | Admin and police posts (replay file in demo) |
 | DynamoDB events | Raw signals: source, time, stretch |
-| Lambda fuse (Strands Agents + Gemini 2.5 Flash free tier, Groq backup) | Signals to status + confidence + reason per stretch, then verdict |
+| Lambda fuse (Strands Agents + Gemini 3.5 Flash-Lite free tier, Groq backup) | Signals to status + confidence + reason per stretch, then verdict |
 | DynamoDB status | Latest per stretch, with history for replay |
 | API Gateway + Lambda | GET /route, GET /replay?t= |
 | Amazon Location | Map and route line |
