@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LngLatBounds, Map, Popup, type GeoJSONSource } from "maplibre-gl";
+import { LngLatBounds, Map, Popup, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { RouteStretch } from "@snowline/services/shared";
 
@@ -46,6 +46,8 @@ export default function RouteMap({ stretches }: { stretches: RouteStretch[] }) {
   useEffect(() => {
     if (!key || !container.current) return;
 
+    // Next.js does not bundle the MapLibre worker, so copy:map-worker puts it in public/dist/.
+    setWorkerUrl(new URL("/dist/maplibre-gl-worker.mjs", window.location.href).href);
     const instance = new Map({
       container: container.current,
       style: `https://maps.geo.${region}.amazonaws.com/v2/styles/Standard/descriptor?key=${encodeURIComponent(key)}`,
